@@ -1,31 +1,32 @@
-#include <stdio.h>
-
 int ft_strlen(char *str)
 {
     int i = 0;
     while (str[i] != '\0')
         i++;
-
-    return i;
+    return (i);
 }
 
-char *ft_substr(int *str, int start, int length)
+char *ft_substr(char *str, int start, int length)
 {
+    static char dest[4096];
+    int len;
+    int i;
 
-    char *dest = NULL;
-    for (int i = 0; i < length; i++)
+    len = ft_strlen(str);
+    if (start < 0)
+        start = 0;
+    if (start >= len || length <= 0)
+        length = 0;
+    else if (length > len - start)
+        length = len - start;
+    if (length > 4095)
+        length = 4095;
+    i = 0;
+    while (i < length)
     {
-        dest[i] = str[start + 1];
+        dest[i] = str[start + i];
+        i++;
     }
-
-    return dest;
-}
-
-int main(void)
-{
-    char str[] = "J'aime les poney";
-    int start = 11;
-    int length = 5;
-    printf("%s\n", ft_substr(str, start, length));
-    return 0;
+    dest[i] = '\0';
+    return (dest);
 }
