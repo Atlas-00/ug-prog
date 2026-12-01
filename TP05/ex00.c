@@ -1,10 +1,11 @@
 
 int ft_iterative_factorial(int nbr)
 {
-    if (nbr <= 0)
-       return 0;
+    int fact = 1;
+    int i;
 
-    int fact = 1, i;
+    if (nbr < 0)
+        return 0;
 
     for (i = 1; i <= nbr; i++)
     {
