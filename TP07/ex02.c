@@ -6,10 +6,9 @@ void ft_str_cpy(char *src, char *dest)
     if (!src || !dest)
         return;
 
-    while (src[i] != '\0')
+    while (src[i] != '\0' && dest[i] != '\0')
     {
         dest[i] = src[i];
         i++;
     }
-    dest[i] = '\0';
 }
