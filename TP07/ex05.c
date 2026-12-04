@@ -4,6 +4,8 @@ int ft_strstr(char *src, char *search)
     int i;
     int j;
 
+    if (!src || !search)
+        return 0;
     if (search[0] == '\0')
         return 1;
     i = 0;
