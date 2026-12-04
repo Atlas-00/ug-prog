@@ -1,7 +1,7 @@
 
 void ft_div_mod(int a, int b, int *div, int *mod)
 {
-    if (!a || !b)
+    if (b == 0 || !div || !mod)
         return;
 
     *div = a / b;
