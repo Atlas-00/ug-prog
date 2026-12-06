@@ -1,5 +1,4 @@
 #include <stdlib.h>
-#include <stdio.h>
 
 int is_sep(char c, char *charset)
 {
@@ -28,6 +27,9 @@ int count_words(char *str, char *charset)
 
     return count;
 }
+
+// Pour copier les mots
+// copy_word(char **dest_slot, char *src, int start, int length)
 
 char **custom_split(char *str, char *charset)
 {
