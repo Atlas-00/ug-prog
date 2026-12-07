@@ -1,0 +1,64 @@
+#include "../includes/bsq.h"
+
+int ft_strlen(char *str)
+{
+    if (!str)
+        return 0;
+    int count = 0;
+
+    for (int i = 0; str[i] != '\0'; i++)
+        count++;
+
+    return count;
+}
+
+void ft_putstr_fd(char *str, int fd)
+{
+    if (!str)
+        return;
+    (void)write(fd, str, ft_strlen(str));
+}
+
+int ft_atoi_strict(char *str, int len)
+{
+    if (!str)
+        return -1;
+    if (len <= 0)
+        return -1;
+
+    int n = 0;
+
+    for (int i = 0; i < len; i++)
+    {
+        if (str[i] < '0' || str[i] > '9')
+            return -1;
+        n = n * 10 + (str[i] - '0');
+    }
+
+    return n;
+}
+
+void *ft_realloc(void *old, size_t old_size, size_t new_size)
+{
+    void *new_ptr;
+    size_t copy_size;
+    size_t i;
+
+    if (new_size == 0) return (free(old), NULL);
+    if (!old) return (malloc(new_size));
+
+    new_ptr = malloc(new_size);
+    if (!new_ptr) return NULL;
+
+    copy_size = old_size < new_size ? old_size : new_size;
+    i = 0;
+
+    while (i < copy_size)
+    {
+        ((char *)new_ptr)[i] = ((char *)old)[i];
+        i++;
+    }
+
+    free(old);
+    return (new_ptr);
+}
