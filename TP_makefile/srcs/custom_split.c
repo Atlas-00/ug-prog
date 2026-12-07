@@ -28,14 +28,22 @@ int count_words(char *str, char *charset)
     return count;
 }
 
-// Pour copier les mots
-// copy_word(char **dest_slot, char *src, int start, int length)
+void copy_word(char **dest, char *src, int start, int length, int word_index)
+{
+    dest[word_index] = malloc((length + 1) * sizeof(char));
+    if (!dest[word_index])
+        return;
+
+    for (int j = 0; j < length; j++)
+        dest[word_index][j] = src[start + j];
+
+    dest[word_index][length] = '\0';
+}
 
 char **custom_split(char *str, char *charset)
 {
     int count = count_words(str, charset);
     char **new_tab = malloc((count + 1) * sizeof(char *));
-
     if (!new_tab)
         return NULL;
 
@@ -49,18 +57,11 @@ char **custom_split(char *str, char *charset)
         {
             if (lenght == 0)
                 start = i;
-
             lenght++;
         }
         else if (lenght > 0)
         {
-            new_tab[word_index] = malloc((lenght + 1) * sizeof(char));
-
-            for (int j = 0; j < lenght; j++)
-                new_tab[word_index][j] = str[start + j];
-
-            new_tab[word_index][lenght] = '\0';
-
+            copy_word(new_tab, str, start, lenght, word_index);
             word_index++;
             lenght = 0;
         }
@@ -68,15 +69,8 @@ char **custom_split(char *str, char *charset)
 
     if (lenght > 0)
     {
-        new_tab[word_index] = malloc((lenght + 1) * sizeof(char));
-
-        for (int j = 0; j < lenght; j++)
-            new_tab[word_index][j] = str[start + j];
-
-        new_tab[word_index][lenght] = '\0';
-
+        copy_word(new_tab, str, start, lenght, word_index);
         word_index++;
-        lenght = 0;
     }
 
     new_tab[word_index] = 0;
