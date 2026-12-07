@@ -8,7 +8,7 @@
 typedef struct t_map
 {
     char **grid; // les lignes de la carte
-    int rowsl;   // nombre de lignes
+    int rows;   // nombre de lignes
     int cols; // nombre de colonnes
     char empty; // caractère "vide"
     char obstacle; // caractère "obstacle"
@@ -17,5 +17,9 @@ typedef struct t_map
 
 // ================ utils ================
 int ft_strlen(char *str);
+void ft_putstr_fd(char *str, int fd);
+int ft_atoi_strict(char *str, int len);
+void *ft_realloc(void *old, size_t old_size, size_t new_size);
+// ================ utils ================
 
 #endif
