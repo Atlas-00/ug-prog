@@ -16,10 +16,18 @@ typedef struct t_map
 } t_map;
 
 // ================ utils ================
+
 int ft_strlen(char *str);
 void ft_putstr_fd(char *str, int fd);
 int ft_atoi_strict(char *str, int len);
 void *ft_realloc(void *old, size_t old_size, size_t new_size);
-// ================ utils ================
+
+// ================ parser header ================
+
+signed int parser_header(char _buffer[], int len, t_map *map);
+
+// ================ read map ================
+
+char *read_all(int fd, size_t *_len);
 
 #endif

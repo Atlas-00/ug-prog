@@ -1,6 +1,6 @@
 #include "../includes/bsq.h"
 
-signed int parser_header(const char _buffer[], int len, t_map *map)
+signed int parser_header(char _buffer[], int len, t_map *map)
 {
     int i = 0;
     int pos_nl = 0;

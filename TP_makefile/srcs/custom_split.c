@@ -40,39 +40,34 @@ void copy_word(char **dest, char *src, int start, int length, int word_index)
     dest[word_index][length] = '\0';
 }
 
+void fill_words(char **tab, char *str, char *charset)
+{
+    int i = -1, len = 0, start = 0, wi = 0;
+    while (str[++i])
+    {
+        if (!is_sep(str[i], charset))
+        {
+            if (!len)
+                start = i;
+            len++;
+        }
+        else if (len > 0)
+        {
+            copy_word(tab, str, start, len, wi++);
+            len = 0;
+        }
+    }
+    if (len > 0)
+        copy_word(tab, str, start, len, wi++);
+    tab[wi] = 0;
+}
+
 char **custom_split(char *str, char *charset)
 {
     int count = count_words(str, charset);
     char **new_tab = malloc((count + 1) * sizeof(char *));
     if (!new_tab)
         return NULL;
-
-    int lenght = 0;
-    int word_index = 0;
-    int start = 0;
-
-    for (int i = 0; str[i] != '\0'; i++)
-    {
-        if (!is_sep(str[i], charset))
-        {
-            if (lenght == 0)
-                start = i;
-            lenght++;
-        }
-        else if (lenght > 0)
-        {
-            copy_word(new_tab, str, start, lenght, word_index);
-            word_index++;
-            lenght = 0;
-        }
-    }
-
-    if (lenght > 0)
-    {
-        copy_word(new_tab, str, start, lenght, word_index);
-        word_index++;
-    }
-
-    new_tab[word_index] = 0;
+    fill_words(new_tab, str, charset);
     return new_tab;
 }
