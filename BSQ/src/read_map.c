@@ -125,13 +125,35 @@ int build_grid(char *buffer, int len, int start, t_map *map)
     return 0;
 }
 
-/*
-    read_map(fd):
-        buffer = read_all(fd)
-        si buffer == NULL: retourner NULL
-        debut = parse_header(buffer, len, map)
-        si erreur: free ; retourner NULL
-        build_grid(...)
-        free(buffer)
-    retourner map (ou NULL si invalide)
-*/
+t_map *read_map(int fd)
+{
+    t_map *map;
+    char *buffer;
+    size_t len;
+    int start;
+
+    map = malloc(sizeof(t_map));
+    if (!map)
+        return 0;
+    buffer = read_all(fd, &len);
+    if (!buffer)
+    {
+        free(map);
+        return 0;
+    }
+    start = parser_header(buffer, len, map);
+    if (start < 0)
+    {
+        free(buffer);
+        free(map);
+        return 0;
+    }
+    if (build_grid(buffer, len, start, map))
+    {
+        free(buffer);
+        free(map);
+        return 0;
+    }
+    free(buffer);
+    return map;
+}
