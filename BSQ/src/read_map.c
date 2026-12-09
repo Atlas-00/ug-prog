@@ -40,7 +40,98 @@ char *read_all(int fd, size_t *_len)
     return buffer;
 }
 
-void build_grid(char _buffer[], int len, int start, t_map *map)
+int get_cols(char *buffer, int len, int start)
 {
-
+    int i = 0;
+    while (start + i < len && buffer[start + i] != '\n' && buffer[start + i] != '\0')
+        i++;
+    return (i);
 }
+
+int copy_line(char *buffer, t_map *map, int nbr_line, int start_line)
+{
+    int j = 0;
+
+    map->grid[nbr_line] = malloc((map->cols + 1) * sizeof(char));
+    if (!map->grid[nbr_line])
+        return 1;
+    while (j < map->cols)
+    {
+        map->grid[nbr_line][j] = buffer[start_line + j];
+        j++;
+    }
+    map->grid[nbr_line][j] = '\0';
+    return 0;
+}
+
+int fill_grid(char *buffer, int len, int start, t_map *map)
+{
+    int nbr_line = 0;
+    int nbr_character = start;
+    while (nbr_line < map->rows)
+    {
+        int count = 0;
+        int start_line = nbr_character;
+        while (nbr_character < len && buffer[nbr_character] != '\n' && buffer[nbr_character] != '\0')
+        {
+            if (buffer[nbr_character] != map->empty && buffer[nbr_character] != map->obstacle)
+                return 1;
+            count++;
+            nbr_character++;
+        }
+        if (count != map->cols)
+            return 1;
+        if (buffer[nbr_character] == '\n')
+            nbr_character++;
+        if (copy_line(buffer, map, nbr_line, start_line))
+            return 1;
+        nbr_line++;
+    }
+    return 0;
+}
+
+void free_grid(t_map *map)
+{
+    int i = 0;
+    if (!map->grid)
+        return;
+    while (i < map->rows)
+    {
+        free(map->grid[i]);
+        i++;
+    }
+    free(map->grid);
+    map->grid = 0;
+}
+
+int build_grid(char *buffer, int len, int start, t_map *map)
+{
+    map->cols = get_cols(buffer, len, start);
+    if (map->cols == 0)
+    {
+        ft_putstr_fd("map error\n", 2);
+        return 1;
+    }
+    map->grid = malloc((map->rows + 1) * sizeof(char *));
+    if (!map->grid)
+        return 1;
+    if (fill_grid(buffer, len, start, map))
+    {
+        free_grid(map);
+        ft_putstr_fd("map error\n", 2);
+        return (1);
+    }
+    map->grid[map->rows] = 0;
+    return 0;
+}
+
+/*
+    read_map(fd):
+        buffer = read_all(fd)
+        si buffer == NULL: retourner NULL
+        debut = parse_header(buffer, len, map)
+        si erreur: free ; retourner NULL
+        build_grid(...)
+        free(buffer)
+    retourner map (ou NULL si invalide)
+*/

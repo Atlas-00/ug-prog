@@ -45,7 +45,7 @@ void *ft_realloc(void *old, size_t old_size, size_t new_size)
     size_t i;
 
     if (new_size == 0) return (free(old), NULL);
-    if (!old) return (malloc(new_size));
+    if (!old) return malloc(new_size);
 
     new_ptr = malloc(new_size);
     if (!new_ptr) return NULL;
@@ -60,5 +60,5 @@ void *ft_realloc(void *old, size_t old_size, size_t new_size)
     }
 
     free(old);
-    return (new_ptr);
+    return new_ptr;
 }
