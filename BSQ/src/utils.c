@@ -77,3 +77,14 @@ int min3(int a, int b, int c)
 
     return min;
 }
+
+void print_map(t_map *map)
+{
+    int i = 0;
+    while (i < map->rows)
+    {
+        write(1, map->grid[i], map->cols);
+        write(1, "\n", 1);
+        i++;
+    }
+}

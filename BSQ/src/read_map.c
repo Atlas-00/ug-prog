@@ -90,7 +90,7 @@ int fill_grid(char *buffer, int len, int start, t_map *map)
     return 0;
 }
 
-void free_grid(t_map *map)
+void free_map(t_map *map)
 {
     int i = 0;
     if (!map->grid)
@@ -117,7 +117,7 @@ int build_grid(char *buffer, int len, int start, t_map *map)
         return 1;
     if (fill_grid(buffer, len, start, map))
     {
-        free_grid(map);
+        free_map(map);
         ft_putstr_fd("map error\n", 2);
         return (1);
     }
