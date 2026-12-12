@@ -7,12 +7,12 @@
 
 typedef struct t_map
 {
-    char **grid; // les lignes de la carte
-    int rows;   // nombre de lignes
-    int cols; // nombre de colonnes
-    char empty; // caractère "vide"
+    char **grid;   // les lignes de la carte
+    int rows;      // nombre de lignes
+    int cols;      // nombre de colonnes
+    char empty;    // caractère "vide"
     char obstacle; // caractère "obstacle"
-    char full; // caractère "plein"
+    char full;     // caractère "plein"
 } t_map;
 
 // ================ utils ================
@@ -21,12 +21,13 @@ int ft_strlen(char *str);
 void ft_putstr_fd(char *str, int fd);
 int ft_atoi_strict(char *str, int len);
 void *ft_realloc(void *old, size_t old_size, size_t new_size);
+int min3(int a, int b, int c);
 
 // ================ parser header ================
 
 int parser_header(char _buffer[], int len, t_map *map);
 
-    // ================ read map ================
+// ================ read map ================
 
 char *read_all(int fd, size_t *_len);
 int get_cols(char *buffer, int len, int start);

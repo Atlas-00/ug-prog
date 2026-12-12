@@ -45,7 +45,7 @@ int get_cols(char *buffer, int len, int start)
     int i = 0;
     while (start + i < len && buffer[start + i] != '\n' && buffer[start + i] != '\0')
         i++;
-    return (i);
+    return i;
 }
 
 int copy_line(char *buffer, t_map *map, int nbr_line, int start_line)

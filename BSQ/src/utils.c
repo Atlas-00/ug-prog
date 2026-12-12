@@ -44,11 +44,14 @@ void *ft_realloc(void *old, size_t old_size, size_t new_size)
     size_t copy_size;
     size_t i;
 
-    if (new_size == 0) return (free(old), NULL);
-    if (!old) return malloc(new_size);
+    if (new_size == 0)
+        return (free(old), NULL);
+    if (!old)
+        return malloc(new_size);
 
     new_ptr = malloc(new_size);
-    if (!new_ptr) return NULL;
+    if (!new_ptr)
+        return NULL;
 
     copy_size = old_size < new_size ? old_size : new_size;
     i = 0;
@@ -61,4 +64,16 @@ void *ft_realloc(void *old, size_t old_size, size_t new_size)
 
     free(old);
     return new_ptr;
+}
+
+int min3(int a, int b, int c)
+{
+    int min = a;
+
+    if (b < min)
+        min = b;
+    if (c < min)
+        min = c;
+
+    return min;
 }
