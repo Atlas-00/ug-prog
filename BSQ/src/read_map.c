@@ -81,45 +81,58 @@ int fill_grid(char *buffer, int len, int start, t_map *map)
         }
         if (count != map->cols)
             return 1;
-        if (buffer[nbr_character] == '\n')
+        if (nbr_character >= len || buffer[nbr_character] != '\n')
+            return 1;
+        else
             nbr_character++;
         if (copy_line(buffer, map, nbr_line, start_line))
             return 1;
         nbr_line++;
     }
+    if (nbr_character != len)
+        return 1;
     return 0;
 }
 
 void free_map(t_map *map)
 {
     int i = 0;
-    if (!map->grid)
+    if (!map)
         return;
-    while (i < map->rows)
+
+    if (map->grid)
     {
-        free(map->grid[i]);
-        i++;
+        while (i < map->rows)
+        {
+            free(map->grid[i]);
+            i++;
+        }
+        free(map->grid);
     }
-    free(map->grid);
-    map->grid = 0;
+    free(map);
 }
 
 int build_grid(char *buffer, int len, int start, t_map *map)
 {
     map->cols = get_cols(buffer, len, start);
     if (map->cols == 0)
-    {
-        ft_putstr_fd("map error\n", 2);
         return 1;
-    }
+
     map->grid = malloc((map->rows + 1) * sizeof(char *));
     if (!map->grid)
         return 1;
+
+    int i = 0;
+    while (i < map->rows)
+    {
+        map->grid[i] = NULL;
+        i++;
+    }
+
     if (fill_grid(buffer, len, start, map))
     {
         free_map(map);
-        ft_putstr_fd("map error\n", 2);
-        return (1);
+        return 1;
     }
     map->grid[map->rows] = 0;
     return 0;
@@ -138,20 +151,20 @@ t_map *read_map(int fd)
     buffer = read_all(fd, &len);
     if (!buffer)
     {
-        free(map);
+        free_map(map);
         return 0;
     }
     start = parser_header(buffer, len, map);
     if (start < 0)
     {
         free(buffer);
-        free(map);
+        free_map(map);
         return 0;
     }
     if (build_grid(buffer, len, start, map))
     {
         free(buffer);
-        free(map);
+        free_map(map);
         return 0;
     }
     free(buffer);
