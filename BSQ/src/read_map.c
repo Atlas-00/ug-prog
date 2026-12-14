@@ -43,7 +43,8 @@ char *read_all(int fd, size_t *_len)
 int get_cols(char *buffer, int len, int start)
 {
     int i = 0;
-    while (start + i < len && buffer[start + i] != '\n' && buffer[start + i] != '\0')
+    while (start + i < len && buffer[start + i] 
+    != '\n' && buffer[start + i] != '\0')
         i++;
     return i;
 }
