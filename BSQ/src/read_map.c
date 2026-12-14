@@ -148,7 +148,6 @@ int build_grid(char *buffer, int len, int start, t_map *map)
 
     if (fill_grid(buffer, len, start, map))
     {
-        free_map(map);
         return 1;
     }
     map->grid[map->rows] = 0;

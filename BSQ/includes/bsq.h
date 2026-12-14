@@ -43,6 +43,6 @@ t_map *read_map(int fd);
 // ================ solve ================
 
 void fill_square(t_map *map, int bi, int bj, int size);
-void solve(t_map *map);
+int solve(t_map *map);
 
 #endif

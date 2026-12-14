@@ -15,18 +15,27 @@ void fill_square(t_map *map, int bi, int bj, int size)
     }
 }
 
-void solve(t_map *map)
+int solve(t_map *map)
 {
     int best = 0, best_i = 0, best_j = 0;
     int i = 0, j = 0;
     int **dp = malloc(map->rows * sizeof(int *));
     if (!dp)
-        return;
+        return 1;
     while (i < map->rows)
     {
         dp[i] = malloc(map->cols * sizeof(int));
         if (!dp[i])
-            return;
+        {
+            int k = 0;
+            while (k < i)
+            {
+                free(dp[k]);
+                k++;
+            }
+            free(dp);
+            return 1;
+        }
         i++;
     }
 
@@ -63,4 +72,5 @@ void solve(t_map *map)
         i++;
     }
     free(dp);
+    return 0;
 }
