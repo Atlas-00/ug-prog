@@ -22,9 +22,9 @@ void ft_putstr_fd(char *str, int fd)
 int ft_atoi_strict(char *str, int len)
 {
     if (!str)
-        return -1;
+        return (-1);
     if (len <= 0)
-        return -1;
+        return (-1);
 
     int n = 0;
 
@@ -32,7 +32,13 @@ int ft_atoi_strict(char *str, int len)
     {
         if (str[i] < '0' || str[i] > '9')
             return -1;
-        n = n * 10 + (str[i] - '0');
+
+        int digit = str[i] - '0';
+
+        if (n > (MAX_INTEGER - digit) / 10)
+            return -1;
+
+        n = n * 10 + digit;
     }
 
     return n;

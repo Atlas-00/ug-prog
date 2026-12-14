@@ -112,10 +112,27 @@ void free_map(t_map *map)
     free(map);
 }
 
+int count_lines(char *buffer, int len, int start)
+{
+    int count = 0;
+    int i = start;
+
+    while (i < len)
+    {
+        if (buffer[i] == '\n')
+            count++;
+        i++;
+    }
+    return count;
+}
+
 int build_grid(char *buffer, int len, int start, t_map *map)
 {
     map->cols = get_cols(buffer, len, start);
     if (map->cols == 0)
+        return 1;
+
+    if (count_lines(buffer, len, start) != map->rows)
         return 1;
 
     map->grid = malloc((map->rows + 1) * sizeof(char *));

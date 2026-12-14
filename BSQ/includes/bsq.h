@@ -15,6 +15,8 @@ typedef struct t_map
     char full;     // caractère "plein"
 } t_map;
 
+#define MAX_INTEGER 2147483647
+
 // ================ utils ================
 
 int ft_strlen(char *str);
@@ -26,7 +28,7 @@ void print_map(t_map *map);
 
 // ================ parser header ================
 
-    int parser_header(char _buffer[], int len, t_map *map);
+int parser_header(char _buffer[], int len, t_map *map);
 
 // ================ read map ================
 
