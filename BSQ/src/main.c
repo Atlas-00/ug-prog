@@ -8,7 +8,7 @@ void process(int fd)
         ft_putstr_fd("map error\n", 2);
         return;
     }
-    if (!solve(map))
+    if (solve(map))
     {
         ft_putstr_fd("map error\n", 2);
         free_map(map);

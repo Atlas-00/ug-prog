@@ -148,9 +148,8 @@ int build_grid(char *buffer, int len, int start, t_map *map)
     }
 
     if (fill_grid(buffer, len, start, map))
-    {
         return 1;
-    }
+
     map->grid[map->rows] = 0;
     return 0;
 }
@@ -163,6 +162,8 @@ t_map *read_map(int fd)
     int start;
 
     map = malloc(sizeof(t_map));
+    map->grid = NULL;
+    map->rows = 0;
     if (!map)
         return 0;
     buffer = read_all(fd, &len);
